@@ -173,12 +173,19 @@ def build_features(input_dict, features_list):
 
 
 def predict(df_features, model_dict, threshold):
-    """预测并返回概率和决策"""
+    """
+    预测并返回概率与语言无关的决策代码。
+
+    返回:
+        proba:    违约概率数组
+        decision: 'reject' / 'approve'
+        risk:     'low' / 'medium' / 'high'（由页面根据语言翻译）
+    """
     xgb = model_dict['xgb']
     proba = xgb.predict_proba(df_features)[:, 1]
-    decision = np.where(proba >= threshold, '建议拒绝', '建议通过')
-    risk = np.where(proba < 0.3, '低风险',
-                    np.where(proba < 0.6, '中风险', '高风险'))
+    decision = np.where(proba >= threshold, 'reject', 'approve')
+    risk = np.where(proba < 0.3, 'low',
+                    np.where(proba < 0.6, 'medium', 'high'))
     return proba, decision, risk
 
 

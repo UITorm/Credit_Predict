@@ -1,75 +1,78 @@
-# 信贷违约预测模型
+# Credit Default Prediction
 
-基于机器学习的贷款违约风险预测项目。使用 80 万条真实信贷数据，完成从原始数据清洗到可部署模型的完整数据分析流程。
+[English](README.md) | [中文](README.zh.md)
 
----
-
-## 项目概述
-
-信贷违约是金融机构面临的核心风险之一。本项目构建机器学习模型，在贷款审批环节预测申请人的违约概率，为贷前风控提供数据驱动的决策支持。
+A machine learning project for loan default risk prediction. Built on ~800,000 real credit records, covering the complete data science pipeline from raw data cleaning to a deployable model.
 
 ---
 
-## 数据说明
+## Overview
 
-| 项目 | 说明 |
-|------|------|
-| 来源 | 阿里天池信贷违约数据集 |
-| 原始规模 | 800,000 条 × 47 列（46 个自变量 + 1 个目标变量 `isDefault`） |
-| 清洗后规模 | 766,086 条 × 61 列 |
-| 目标变量 | `isDefault`（0 = 未违约，1 = 违约） |
-| 违约率 | 约 19.91% |
-| 特征维度 | 贷款信息、信用评估、用户画像、行为特征、匿名特征（n0-n14） |
+Credit default is one of the core risks faced by financial institutions. This project builds a machine learning model that predicts the default probability of loan applicants at the approval stage, providing data-driven decision support for pre-loan risk control.
 
 ---
 
-## 环境配置
+## Data
 
-### 方式一：pip 安装
+| Item | Description |
+|------|-------------|
+| Source | Alibaba Tianchi Credit Default Dataset |
+| Raw size | 800,000 rows × 47 columns (46 features + 1 target `isDefault`) |
+| Cleaned size | 766,086 rows × 61 columns |
+| Target | `isDefault` (0 = non-default, 1 = default) |
+| Default rate | ~19.91% |
+| Feature groups | Loan information, credit assessment, user profile, behavioral features, anonymous features (n0-n14) |
+
+---
+
+## Environment
+
+### Option 1: pip
 
 ```bash
-pip install -r requirements.txt
+pip install -r dashboard/requirements.txt
 ```
 
-### 方式二：conda 环境
+### Option 2: conda
 
 ```bash
 conda create -n credit python=3.12
 conda activate credit
-pip install -r requirements.txt
+pip install -r dashboard/requirements.txt
 ```
 
 ---
 
-## 使用方式
+## Usage
 
-### 交互式仪表板
+### Interactive Dashboard
 
-部署地址：https://zh-lee-credit-predict.streamlit.app/ （Streamlit Community Cloud）
+Live demo: https://zh-lee-credit-predict.streamlit.app/ (Streamlit Community Cloud)
 
-注：Page 4(业务策略模拟)需要一段时间加载。
+Note: the Strategy Simulation page may take a while to load on first visit (it computes predictions on the full test set).
 
-#### 页面功能
+The dashboard is available in English (default) and Chinese; switch languages with the toggle at the top of the sidebar.
 
-| 页面 | 功能 |
-|------|------|
-| **模型概览** | 关键指标卡片、特征重要性、优化历程、混淆矩阵 |
-| **单笔预测** | 手动输入贷款信息，即时获得违约概率和决策建议 |
-| **批量分析** | 上传 CSV 文件，批量预测并下载结果 |
-| **业务策略模拟** | 拖拽阈值滑块，实时观察 Recall/Precision 变化 + 损失测算 |
+#### Pages
 
+| Page | Function |
+|------|----------|
+| **Strategy Simulation** | Adjust the threshold slider to observe real-time Recall / Precision changes and expected loss estimation |
+| **Model Overview** | Key metric cards, feature importance, optimization history, confusion matrix |
+| **Single Prediction** | Manually enter loan details for instant default probability and decision recommendation |
+| **Batch Analysis** | Upload a CSV file to batch predict and download results |
 
-### 加载模型进行预测
+### Load the model for inference
 
 ```python
 import joblib
 import pandas as pd
 
-model_dict = joblib.load('models/final_xgb.pkl')
+model_dict = joblib.load('dashboard/models/final_xgb.pkl')
 xgb = model_dict['xgb']
 threshold = model_dict.get('threshold', 0.558)
 
-# X 为 21 维特征 DataFrame
+# X: DataFrame with the 21 model features
 proba = xgb.predict_proba(X)[:, 1]
 prediction = (proba >= threshold).astype(int)
 ```
