@@ -58,41 +58,28 @@ if st.session_state.page == 'home':
 
     col1, col2, col3, col4 = st.columns(4)
 
-    # 卡片 1：业务策略模拟
-    with col1:
-        with st.container(border=True, height=220):
-            st.markdown(f"### {t('card_strategy_title')}")
-            st.caption(t('card_strategy_desc'))
-            if st.button(t('card_enter'), key='btn1', use_container_width=True):
-                st.session_state.page = 'strategy'
-                st.rerun()
+    def render_card(col, title, desc, page_key, btn_key):
+        """卡片：标题、描述固定行高，保证四卡对齐。"""
+        with col:
+            with st.container(border=True, height=240):
+                st.markdown(
+                    f'<h3 style="font-size:1.6rem;font-weight:700;line-height:1.3;'
+                    f'height:2.6em;margin:0 0 .3rem 0;">{title}</h3>',
+                    unsafe_allow_html=True
+                )
+                st.markdown(
+                    f'<p style="font-size:.875rem;line-height:1.4;height:2.8em;'
+                    f'margin:0 0 .6rem 0;opacity:.7;">{desc}</p>',
+                    unsafe_allow_html=True
+                )
+                if st.button(t('card_enter'), key=btn_key, use_container_width=True):
+                    st.session_state.page = page_key
+                    st.rerun()
 
-    # 卡片 2：模型概览
-    with col2:
-        with st.container(border=True, height=220):
-            st.markdown(f"### {t('card_overview_title')}")
-            st.caption(t('card_overview_desc'))
-            if st.button(t('card_enter'), key='btn2', use_container_width=True):
-                st.session_state.page = 'overview'
-                st.rerun()
-
-    # 卡片 3：单笔预测
-    with col3:
-        with st.container(border=True, height=220):
-            st.markdown(f"### {t('card_single_title')}")
-            st.caption(t('card_single_desc'))
-            if st.button(t('card_enter'), key='btn3', use_container_width=True):
-                st.session_state.page = 'single'
-                st.rerun()
-
-    # 卡片 4：批量分析
-    with col4:
-        with st.container(border=True, height=220):
-            st.markdown(f"### {t('card_batch_title')}")
-            st.caption(t('card_batch_desc'))
-            if st.button(t('card_enter'), key='btn4', use_container_width=True):
-                st.session_state.page = 'batch'
-                st.rerun()
+    render_card(col1, t('card_strategy_title'), t('card_strategy_desc'), 'strategy', 'btn1')
+    render_card(col2, t('card_overview_title'), t('card_overview_desc'), 'overview', 'btn2')
+    render_card(col3, t('card_single_title'), t('card_single_desc'), 'single', 'btn3')
+    render_card(col4, t('card_batch_title'), t('card_batch_desc'), 'batch', 'btn4')
 
     # 底部信息
     st.markdown('---')
