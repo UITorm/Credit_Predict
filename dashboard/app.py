@@ -59,17 +59,17 @@ if st.session_state.page == 'home':
     col1, col2, col3, col4 = st.columns(4)
 
     def render_card(col, title, desc, page_key, btn_key):
-        """卡片：标题、描述固定行高，保证四卡对齐。"""
+        """卡片：标题与描述用 min-height 预留两行对齐，内容超出时自然长高，不遮挡按钮。"""
         with col:
-            with st.container(border=True, height=240):
+            with st.container(border=True):
                 st.markdown(
                     f'<h3 style="font-size:1.6rem;font-weight:700;line-height:1.3;'
-                    f'height:2.6em;margin:0 0 .3rem 0;">{title}</h3>',
+                    f'min-height:2.6em;margin:0 0 .3rem 0;overflow-wrap:break-word;">{title}</h3>',
                     unsafe_allow_html=True
                 )
                 st.markdown(
-                    f'<p style="font-size:.875rem;line-height:1.4;height:2.8em;'
-                    f'margin:0 0 .6rem 0;opacity:.7;">{desc}</p>',
+                    f'<p style="font-size:.875rem;line-height:1.4;min-height:2.8em;'
+                    f'margin:0 0 .6rem 0;opacity:.7;overflow-wrap:break-word;">{desc}</p>',
                     unsafe_allow_html=True
                 )
                 if st.button(t('card_enter'), key=btn_key, use_container_width=True):
