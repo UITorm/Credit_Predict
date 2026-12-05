@@ -59,17 +59,15 @@ if st.session_state.page == 'home':
     col1, col2, col3, col4 = st.columns(4)
 
     def render_card(col, title, desc, page_key, btn_key):
-        """卡片：固定卡片高度保证四卡等高；标题/描述限高溢出隐藏，避免遮挡按钮。"""
+        """卡片：标题与描述同处一个 HTML 块（互相不遮挡），各自预留两行高度保证四卡等高；
+        卡片高度自适应，按钮紧贴文字块下方、距卡片底边保持统一边距。"""
         with col:
-            with st.container(border=True, height=240):
+            with st.container(border=True):
                 st.markdown(
-                    f'<h3 style="font-size:1.6rem;font-weight:700;line-height:1.3;'
-                    f'height:2.6em;overflow:hidden;margin:0 0 .3rem 0;overflow-wrap:break-word;">{title}</h3>',
-                    unsafe_allow_html=True
-                )
-                st.markdown(
-                    f'<p style="font-size:.875rem;line-height:1.4;height:2.8em;overflow:hidden;'
-                    f'margin:0 0 .6rem 0;opacity:.7;overflow-wrap:break-word;">{desc}</p>',
+                    f'<div style="min-height:2.6em;font-size:1.45rem;font-weight:700;'
+                    f'line-height:1.3;margin:0 0 .35rem 0;overflow-wrap:break-word;">{title}</div>'
+                    f'<div style="min-height:2.8em;font-size:.875rem;line-height:1.4;'
+                    f'margin:0 0 .5rem 0;opacity:.7;overflow-wrap:break-word;">{desc}</div>',
                     unsafe_allow_html=True
                 )
                 if st.button(t('card_enter'), key=btn_key, use_container_width=True):
