@@ -93,17 +93,25 @@ col6.metric(t('p4_metric_f1'), f'{f1_val*100:.2f}%')
 
 st.markdown('---')
 st.subheader(t('p4_chart_title'))
+st.caption(t('p4_chart_note'))
 
-thresh_range = np.linspace(0.1, 0.9, 100)
-recalls = []
-precisions = []
-f1s = []
 
-for th in thresh_range:
-    yp = (proba >= th).astype(int)
-    recalls.append(recall_score(y_test, yp, zero_division=0))
-    precisions.append(precision_score(y_test, yp, zero_division=0))
-    f1s.append(f1_score(y_test, yp, zero_division=0))
+@st.cache_data
+def compute_threshold_curve(proba, y_true, n_points=100):
+    """预计算各阈值下的 Precision / Recall / F1（结果缓存，只计算一次）。"""
+    thresh_range = np.linspace(0.1, 0.9, n_points)
+    recalls = []
+    precisions = []
+    f1s = []
+    for th in thresh_range:
+        yp = (proba >= th).astype(int)
+        recalls.append(recall_score(y_true, yp, zero_division=0))
+        precisions.append(precision_score(y_true, yp, zero_division=0))
+        f1s.append(f1_score(y_true, yp, zero_division=0))
+    return thresh_range, precisions, recalls, f1s
+
+
+thresh_range, precisions, recalls, f1s = compute_threshold_curve(proba, y_test)
 
 fig = go.Figure()
 
