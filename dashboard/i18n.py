@@ -133,7 +133,7 @@ TEXTS = {
         'p4_metric_fp': 'False Rejections (FP)',
         'p4_metric_f1': 'F1 Score',
         'p4_chart_title': 'Threshold vs Metrics',
-        'p4_chart_note': 'Initial load may take a while (computing metrics across the full test set); results are cached afterwards.',
+        'p4_chart_note': 'Initial load may take a while',
         'p4_current_threshold_ann': 'Current threshold={thr:.2f}',
         'p4_xaxis': 'Threshold',
         'p4_yaxis': 'Score',
